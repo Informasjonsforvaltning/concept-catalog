@@ -24,6 +24,10 @@ spec:
         - name: elastic-certs
           secret:
             secretName: elasticsearch-es-http-certs-public
+        # The CA behind the Elasticsearch certificate, which outlives its renewals.
+        - name: internal-ca
+          configMap:
+            name: internal-ca
         - name: keystore-volume
           emptyDir:
             sizeLimit: 2Gi
@@ -44,13 +48,16 @@ spec:
           args:
             [
               "-c",
-              "keytool -noprompt -import -v -trustcacerts -file $crtfile -keystore $keystore_jks -keypass $KEYSTORE_PASSWORD -storepass $KEYSTORE_PASSWORD",
+              "keytool -noprompt -import -v -trustcacerts -file $crtfile -keystore $keystore_jks -keypass $KEYSTORE_PASSWORD -storepass $KEYSTORE_PASSWORD && keytool -noprompt -importcert -alias internal-ca -file /var/secrets/internal-ca/ca.crt -keystore $keystore_jks -storepass $KEYSTORE_PASSWORD",
             ]
           volumeMounts:
             - name: keystore-volume
               mountPath: /var/secrets/elastic/keystores
             - name: elastic-certs
               mountPath: /var/secrets/elastic
+            - name: internal-ca
+              mountPath: /var/secrets/internal-ca
+              readOnly: true
       containers:
         - name: concept-catalog
           image: concept-catalog
