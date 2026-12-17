@@ -29,7 +29,7 @@
         <maven.exec.skip>false</maven.exec.skip>
         <!--end standard properties-->
 
-        <kotlin.version>2.4.21</kotlin.version>
+        <kotlin.version>2.5.0</kotlin.version>
         <testcontainers.version>2.0.5</testcontainers.version>
         <jetty.ee10.version>12.1.15</jetty.ee10.version>
         <jena.version>6.2.0</jena.version>
