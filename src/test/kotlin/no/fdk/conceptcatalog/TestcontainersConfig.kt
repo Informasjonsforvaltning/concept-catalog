@@ -18,6 +18,6 @@ class TestcontainersConfig {
         .withPassword("testpassword")
 
     @Bean
-    fun elasticsearchContainer(): ElasticsearchContainer = ElasticsearchContainer("docker.elastic.co/elasticsearch/elasticsearch:8.10.2")
+    fun elasticsearchContainer(): ElasticsearchContainer = ElasticsearchContainer("docker.elastic.co/elasticsearch/elasticsearch:9.5.8")
         .withEnv(mapOf(Pair("xpack.security.enabled", "false"), Pair("ES_JAVA_OPTS", "-Xms512M -Xmx512M")))
 }
